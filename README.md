@@ -22,10 +22,12 @@
 | 바꾸고 싶은 것 | 검색어 (Ctrl+F) | 예시 |
 |---|---|---|
 | 오픈채팅 주소 / 문의 메일 | `KAKAO_OPENCHAT_URL`, `INQUIRY_EMAIL` | 주소만 교체 |
+| 인스타그램·블로그·유튜브 주소와 설명 | `CHANNELS` | `url`, `handle`, `desc` 수정 (상단·채널 섹션·푸터에 자동 반영) |
 | 문의 유형 버튼 | `INQUIRY_TYPES` | `{id:'edu', label:'교육·강의', hint:'…', ph:'…'}` |
-| 자체 교육과정 카드 | `PROGRAMS` | `{name:'과정명', tag:'guide', target:'대상', when:'2027.3.2 · 1일', start:'2027-03-02', end:'2027-03-02', cap:20}` |
+| 자체 교육과정 표 | `PROGRAMS` | `{name:'과정명', tag:'guide', target:'대상', date:'2027.3.2', dur:'1일', start:'2027-03-02', end:'2027-03-02', cap:20}` |
 | 수행실적 | `RECORDS` | `{y:'2027', g:'2027', c:'edu', t:'실적명', star:true}` |
-| 협력 파트너(흐르는 기관명) | `PARTNERS` | 따옴표 안에 기관명 추가 |
+| 주요 사업 파트너(기관명 칸) | `PARTNERS` | 따옴표 안에 기관명 추가 |
+| 색·좌우 여백·최대 폭·섹션 간격 | `:root{` (CSS 맨 위) | `--gutter`, `--maxw`, `--sec` 값 조절 |
 | 숫자 지표(150+, 9 등) | `data-count=` | 숫자만 변경 |
 | 기관 개요·핵심가치 문구 | 해당 문구로 직접 검색 | 문장 그대로 수정 |
 
