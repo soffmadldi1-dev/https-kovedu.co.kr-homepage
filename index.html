@@ -72,8 +72,6 @@
 }
 </script>
 
-<!-- 첫 화면 배경 이미지를 먼저 불러와 표시 속도를 높입니다 -->
-<link rel="preload" as="image" href="images/hero-seoul-night.webp" type="image/webp">
 <!-- 폰트: 동적 서브셋(unicode-range) — 페이지에 실제 쓰인 글자 조각만 내려받습니다 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -200,9 +198,8 @@
   .hero{
     position:relative;overflow:hidden;padding:clamp(110px,12vw,200px) 0 0;
     background:
-      linear-gradient(90deg,rgba(11,12,14,.95) 0%,rgba(11,12,14,.82) 40%,rgba(11,12,14,.45) 100%),
-      linear-gradient(0deg,var(--dark) 0%,rgba(11,12,14,0) 45%),
-      url('images/hero-seoul-night.webp') center 55% / cover no-repeat,
+      radial-gradient(ellipse 60% 70% at 88% 18%,rgba(31,95,191,.22) 0%,rgba(11,12,14,0) 70%),
+      radial-gradient(ellipse 50% 60% at 70% 100%,rgba(15,42,74,.55) 0%,rgba(11,12,14,0) 70%),
       var(--dark);
   }
   .hero .wrap{position:relative;z-index:1}
@@ -238,8 +235,6 @@
      ABOUT
      ========================================================= */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,140px);align-items:start}
-  .about-photo{aspect-ratio:7/5;overflow:hidden;margin-bottom:48px;background:#ddd}
-  .about-photo img{width:100%;height:100%;object-fit:cover}
   .about-text p{font-size:clamp(16px,1.2vw,18.5px);color:var(--ink-2);line-height:1.9}
   .about-text p + p{margin-top:22px}
   .about-text .quote{
@@ -337,11 +332,10 @@
   .block-gap{height:clamp(100px,10vw,160px)}
 
   .model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .model{background:#fff;display:flex;flex-direction:column;border:1px solid var(--line)}
-  .model .ph{aspect-ratio:16/10;overflow:hidden;background:#ccc}
-  .model .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.3,1)}
-  .model:hover .ph img{transform:scale(1.05)}
-  .model .body{padding:36px 36px 40px;display:flex;flex-direction:column;flex:1}
+  .model{background:#fff;display:flex;flex-direction:column;border:1px solid var(--line);border-top:3px solid var(--navy);transition:box-shadow .3s,transform .3s}
+  .model:hover{box-shadow:0 24px 60px rgba(15,42,74,.10);transform:translateY(-4px)}
+  .model .body{padding:48px 40px 44px;display:flex;flex-direction:column;flex:1}
+  .model .code b{color:var(--navy)}
   .model .code{display:flex;align-items:baseline;gap:14px}
   .model .code b{font-size:clamp(34px,2.8vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1}
   .model .code .en{font-size:11px}
@@ -367,7 +361,7 @@
      ========================================================= */
   .always{
     position:relative;color:#fff;margin-bottom:clamp(56px,5vw,80px);
-    background:linear-gradient(90deg,rgba(11,12,14,.9) 0%,rgba(11,12,14,.72) 55%,rgba(11,12,14,.35) 100%),url('images/programs-seoul-skyline.webp') center/cover no-repeat,#1b1d21;
+    background:radial-gradient(ellipse 55% 120% at 100% 0%,rgba(31,95,191,.35) 0%,rgba(15,42,74,0) 70%),var(--navy);
     padding:clamp(40px,4.4vw,72px) clamp(28px,4vw,64px);
     display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;
   }
@@ -377,19 +371,18 @@
   .always ul{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px}
   .always li{font-size:15px;color:#fff;position:relative;padding-left:16px}
   .always li::before{content:'';position:absolute;left:0;top:12px;width:7px;height:1px;background:#fff}
+  .always .custom{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:15.5px;font-weight:600;color:#fff}
   .prog-table{border-top:1px solid var(--ink)}
   .prog-row{
-    display:grid;grid-template-columns:170px 150px minmax(0,1.4fr) minmax(0,1.2fr) 90px 150px;
+    display:grid;grid-template-columns:72px 140px minmax(0,1.4fr) minmax(0,1.2fr) 150px 80px 140px;
     align-items:center;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);transition:background .25s;
   }
   .prog-row.head{padding:18px 0;font-size:13px;font-weight:600;color:var(--gray);letter-spacing:.04em}
   .prog-row:not(.head):hover{background:var(--bg-soft)}
-  .prog-date{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
-  .prog-date small{display:block;font-size:13.5px;color:var(--gray);font-weight:500;margin-top:2px}
+  .prog-no{font-size:17px;font-weight:600;color:var(--gray-2);font-variant-numeric:tabular-nums}
+  .prog-dur{font-size:15.5px;color:var(--ink-2)}
   .prog-tag{font-size:13px;font-weight:600;color:var(--navy)}
   .prog-name{font-size:clamp(18px,1.45vw,22px);font-weight:700;letter-spacing:-.03em;line-height:1.4}
-  .prog-state{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:#c0392b;letter-spacing:.02em;vertical-align:middle}
-  .prog-state.done{color:var(--gray-2)}
   .prog-target{font-size:15.5px;color:var(--gray)}
   .prog-cap{font-size:15.5px;font-variant-numeric:tabular-nums}
   .prog-ask{justify-self:end;font-size:14.5px;font-weight:600;background:none;border:1px solid var(--line);padding:11px 18px;border-radius:2px;cursor:pointer;transition:all .2s;display:inline-flex;gap:8px;white-space:nowrap}
@@ -456,8 +449,7 @@
   .contact{
     position:relative;color:#fff;
     background:
-      linear-gradient(90deg,rgba(8,9,11,.95) 0%,rgba(8,9,11,.86) 50%,rgba(8,9,11,.7) 100%),
-      url('images/contact-conference-hall.webp') center/cover no-repeat,
+      radial-gradient(ellipse 55% 60% at 0% 100%,rgba(15,42,74,.6) 0%,rgba(11,12,14,0) 70%),
       var(--dark);
   }
   .contact .eyebrow{color:#a7abb2}
@@ -574,15 +566,17 @@
     .glance:nth-child(n+4){border-top:1px solid var(--line)}
     .why-grid{grid-template-columns:1fr}
     .why-left{position:static}
-    .prog-row{grid-template-columns:150px minmax(0,1fr) 120px;row-gap:6px}
+    .prog-row{grid-template-columns:56px minmax(0,1fr) 120px;row-gap:6px}
     .prog-row.head{display:none}
     .prog-tag{grid-column:2;grid-row:1}
     .prog-name{grid-column:2;grid-row:2}
     .prog-target{grid-column:2;grid-row:3}
-    .prog-cap{grid-column:2;grid-row:4;font-size:14.5px;color:var(--gray)}
+    .prog-dur{grid-column:2;grid-row:4;font-size:14.5px;color:var(--gray)}
+    .prog-dur::before{content:'교육시간 '}
+    .prog-cap{grid-column:2;grid-row:5;font-size:14.5px;color:var(--gray)}
     .prog-cap::before{content:'정원 '}
-    .prog-date{grid-row:1 / span 4;align-self:start}
-    .prog-ask{grid-column:3;grid-row:1 / span 4}
+    .prog-no{grid-row:1 / span 5;align-self:start}
+    .prog-ask{grid-column:3;grid-row:1 / span 5}
     .partner-wall{grid-template-columns:repeat(4,1fr)}
     .contact-grid{grid-template-columns:1fr}
     .model-grid{grid-template-columns:1fr 1fr}
@@ -630,8 +624,8 @@
     .model .body{padding:28px 24px 32px}
     .facts div{grid-template-columns:96px 1fr;gap:14px;font-size:15px}
     .prog-row{grid-template-columns:1fr auto}
-    .prog-date{grid-row:auto;grid-column:1}
-    .prog-tag,.prog-name,.prog-target,.prog-cap{grid-column:1 / -1;grid-row:auto}
+    .prog-no{grid-row:auto;grid-column:1}
+    .prog-tag,.prog-name,.prog-target,.prog-dur,.prog-cap{grid-column:1 / -1;grid-row:auto}
     .prog-ask{grid-column:2;grid-row:1}
     .partner-wall{grid-template-columns:repeat(2,1fr)}
     .partner-wall .cell{min-height:76px;font-size:14.5px}
@@ -764,7 +758,6 @@
         </dl>
       </div>
       <div class="about-text reveal">
-        <div class="about-photo"><img src="images/about-lecture.webp" alt="강연장에서 발표를 듣는 참석자들" loading="lazy" width="1400" height="1000"></div>
         <p class="quote">“교육과 취업은 한 사람의 인생을 바꾸는 일입니다.<br>우리는 그 무게를 알고 일합니다.”</p>
         <p>한국직업능력개발교육원은 정부지원사업, 컨설팅 및 교육, 취업지원서비스를 성공적으로 수행하며<br class="d">한 단계씩 성장해 온 관광분야 HRD 전문기관입니다.</p>
         <p>산업 맞춤형 서비스와 조직관리 코칭, NCS 활용 컨설팅 및 인재양성, 취업역량 강화,<br class="d">공모전·박람회 운영, 매칭데이, 서포터즈 운영까지 관광산업 전반의 HRD 서비스를 수행하고 있습니다.</p>
@@ -798,7 +791,7 @@
         <div class="why-row reveal">
           <span class="no">01</span>
           <div><span class="en">Specialization</span><h3>관광·호텔·MICE에<br>특화된 전문성</h3></div>
-          <div class="right"><p class="sum">NCS 개발·개선 전문위원 · 학습모듈 집필</p><p class="desc">호텔·마이스·여행 분야 NCS 개발과 학습모듈 집필에 참여한 전문성으로<br class="d">현장에서 바로 쓰이는 과정을 설계합니다.</p></div>
+          <div class="right"><p class="sum">관광·레저 분야 NCS 개발·개선 전문위원 · 학습모듈 집필</p><p class="desc">이현주 원장이 관광·레저 분야 NCS 개발·개선과 학습모듈 집필에<br class="d">직접 참여한 전문성으로, 현장에서 바로 쓰이는 과정을 설계합니다.</p></div>
         </div>
         <div class="why-row reveal">
           <span class="no">02</span>
@@ -946,7 +939,6 @@
     </div>
     <div class="model-grid">
       <article class="model reveal">
-        <div class="ph"><img src="images/model-b2g-conference.webp" alt="콘퍼런스홀에서 발표를 듣는 청중" loading="lazy" width="1100" height="760"></div>
         <div class="body">
           <div class="code"><b>B2G</b><span class="en">Government</span></div>
           <h4>공공기관·협회 위탁 및 협업</h4>
@@ -955,7 +947,6 @@
         </div>
       </article>
       <article class="model reveal">
-        <div class="ph"><img src="images/model-b2b-meeting.webp" alt="회의실에서 대화하는 두 사람" loading="lazy" width="1100" height="760"></div>
         <div class="body">
           <div class="code"><b>B2B</b><span class="en">Business</span></div>
           <h4>기업·기관 맞춤 협업</h4>
@@ -964,7 +955,6 @@
         </div>
       </article>
       <article class="model reveal">
-        <div class="ph"><img src="images/model-b2c-classroom.webp" alt="강의실에서 수업을 듣는 교육생들" loading="lazy" width="1100" height="760"></div>
         <div class="body">
           <div class="code"><b>B2C</b><span class="en">Programs</span></div>
           <h4>관광 특화 자체 교육과정</h4>
@@ -1035,14 +1025,15 @@
       <div>
         <span class="en">Always Open</span>
         <h3>상시 운영 · 수시 모집</h3>
-        <p>자체 교육과정은 연중 상시 운영됩니다.<br class="d">아래 일정 외에도 수강 문의는 언제든 가능하며, 기관·단체 수강은 일정과 내용을 협의해 진행합니다.</p>
-        <ul><li>개인 수강 상시 접수</li><li>기관·단체 수강 협의</li><li>모집 시 우선 안내</li></ul>
+        <p>자체 교육과정은 연중 상시 운영됩니다.<br class="d">수강 문의는 언제든 가능하며, 기관·단체 수강은 일정과 내용을 협의해 진행합니다.</p>
+        <ul><li>연중 상시 운영</li><li>개인 수강 상시 접수</li><li>기관·단체 수강 협의</li></ul>
+        <p class="custom">※ 모집인원에 따라 맞춤형으로 제작됩니다.</p>
       </div>
       <a href="#contact" class="btn btn-white" data-inquiry data-type="course">수강 문의하기 <span class="arr">→</span></a>
     </div>
 
     <div class="prog-table" id="progTable"></div>
-    <p class="note">※ 과정 일정·정원은 운영 계획(안) 기준이며, 운영 여건에 따라 변경될 수 있습니다.</p>
+    <p class="note">※ 교육시간·정원은 기본안이며, 모집인원과 요청에 따라 맞춤형으로 구성됩니다. 진행 일정은 문의 시 안내해 드립니다.</p>
   </div>
 </section>
 
@@ -1220,7 +1211,7 @@
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 KOVEDU. All rights reserved. ｜ Photos: Unsplash</span>
+      <span>© 2026 KOVEDU. All rights reserved.</span>
       <div class="sns">
         <a data-channel="instagram" target="_blank" rel="noopener" aria-label="인스타그램"><svg><use href="#i-insta"/></svg></a>
         <a data-channel="blog" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg><use href="#i-blog"/></svg></a>
@@ -1262,18 +1253,18 @@ const INQUIRY_TYPES = [
   {id:'etc',   label:'기타 협업',     hint:'제휴 제안·기타 문의',   ph:'문의하실 내용을 자유롭게 적어 주세요.'},
 ];
 
-/* ===== 관광 특화 자체 교육과정 (일정 순으로 자동 정렬) =====
-   start/end: 'YYYY-MM-DD' — 종료일이 지나면 자동으로 '운영 완료'로 표시됩니다
+/* ===== 관광 특화 자체 교육과정 (적힌 순서대로 No. 01, 02… 자동 표시) =====
+   dur: 교육시간 / cap: 기본 정원 (모집인원에 따라 맞춤 구성)
    tag: guide(관광통역안내사) · pro(전문가) · intl(외국인 유학생) · hotel(호텔 재직자) */
 const PROGRAMS = [
-  {name:'Study to Stay',               tag:'intl',  target:'외국인 유학생 (D-2·D-10)',      date:'2026.12.21',   dur:'4시간',              start:'2026-12-21', end:'2026-12-21', cap:20},
-  {name:'K-CRUISE GUIDE ACADEMY',      tag:'guide', target:'소수어권 관광통역안내사',        date:'2027.1.6~8',   dur:'3일',                start:'2027-01-06', end:'2027-01-08', cap:20},
-  {name:'GUIDE UP KOREA',              tag:'guide', target:'관광통역안내사 자격 보유자',     date:'2027.1.9',     dur:'1일',                start:'2027-01-09', end:'2027-01-09', cap:20},
-  {name:'관광 Master Trainer',         tag:'pro',   target:'관광·호텔·MICE 현장 전문가',    date:'2027.1.11~12', dur:'2일',                start:'2027-01-11', end:'2027-01-12', cap:15},
-  {name:'RIDE & GUIDE',                tag:'guide', target:'관광통역안내사 자격 보유자',     date:'2027.1.13~15', dur:'3일',                start:'2027-01-13', end:'2027-01-15', cap:20},
-  {name:'HOTELIER · 나를 위한 라운지', tag:'hotel', target:'호텔 재직자',                    date:'2027.1.18',    dur:'3시간',              start:'2027-01-18', end:'2027-01-18', cap:20},
-  {name:'관광 Pro Consultant',         tag:'pro',   target:'관광 분야 현장 전문가',          date:'2027.1.25~26', dur:'2일',                start:'2027-01-25', end:'2027-01-26', cap:12},
-  {name:'K-LOCAL CREATORS',            tag:'intl',  target:'외국인 유학생',                  date:'2027.1.29',    dur:'4시간 + 6개월 활동', start:'2027-01-29', end:'2027-01-29', cap:20},
+  {name:'Study to Stay',               tag:'intl',  target:'외국인 유학생 (D-2·D-10)', dur:'4시간', cap:20},
+  {name:'K-CRUISE GUIDE ACADEMY',      tag:'guide', target:'소수어권 관광통역안내사', dur:'3일', cap:20},
+  {name:'GUIDE UP KOREA',              tag:'guide', target:'관광통역안내사 자격 보유자', dur:'1일', cap:20},
+  {name:'관광 Master Trainer',         tag:'pro',   target:'관광·호텔·MICE 현장 전문가', dur:'2일', cap:15},
+  {name:'RIDE & GUIDE',                tag:'guide', target:'관광통역안내사 자격 보유자', dur:'3일', cap:20},
+  {name:'HOTELIER · 나를 위한 라운지', tag:'hotel', target:'호텔 재직자', dur:'3시간', cap:20},
+  {name:'관광 Pro Consultant',         tag:'pro',   target:'관광 분야 현장 전문가', dur:'2일', cap:12},
+  {name:'K-LOCAL CREATORS',            tag:'intl',  target:'외국인 유학생', dur:'4시간 + 6개월 활동', cap:20},
 ];
 const PROGRAM_TAG = { guide:'관광통역안내사', pro:'전문가 과정', intl:'외국인 유학생', hotel:'호텔 재직자' };
 
@@ -1424,21 +1415,14 @@ renderRecords('recent');
 
 /* ===== 자체 교육과정 표 ===== */
 (function renderPrograms(){
-  const today = new Date(); today.setHours(0,0,0,0);
-  const toDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const list = [...PROGRAMS].sort((a, b) => a.start.localeCompare(b.start));
-  const head = `<div class="prog-row head"><span>일정</span><span>분류</span><span>과정명</span><span>대상</span><span>정원</span><span></span></div>`;
-  $('#progTable').innerHTML = head + list.map(p => {
-    const days = Math.round((toDate(p.start) - today) / 86400000);
-    const done = toDate(p.end) < today;
-    const state = done ? '<span class="prog-state done">운영 완료</span>'
-      : days > 0 && days <= 60 ? `<span class="prog-state">D-${days}</span>`
-      : days <= 0 ? '<span class="prog-state">운영 중</span>' : '';
+  const head = `<div class="prog-row head"><span>No.</span><span>분류</span><span>과정명</span><span>대상</span><span>교육시간</span><span>정원</span><span></span></div>`;
+  $('#progTable').innerHTML = head + PROGRAMS.map((p, i) => {
     return `<div class="prog-row reveal">
-      <div class="prog-date">${esc(p.date)}<small>${esc(p.dur)}</small></div>
+      <div class="prog-no">${String(i + 1).padStart(2, '0')}</div>
       <div class="prog-tag">${PROGRAM_TAG[p.tag] || ''}</div>
-      <div class="prog-name">${esc(p.name)}${state}</div>
+      <div class="prog-name">${esc(p.name)}</div>
       <div class="prog-target">${esc(p.target)}</div>
+      <div class="prog-dur">${esc(p.dur)}</div>
       <div class="prog-cap">${p.cap}명</div>
       <a href="#contact" class="prog-ask" data-inquiry data-type="course" data-course="${esc(p.name)}">과정 문의 <span aria-hidden="true">→</span></a>
     </div>`;
